@@ -2,19 +2,20 @@
 
 > UK-based full-stack developer building websites, web apps, AI tools, and business automation for small businesses and founders. Fixed-price projects, direct communication with the developer (no account managers), typically delivered in days to a few weeks.
 
-Dean Da Dev (Dean Burt) is based in Stratford, London, and works with businesses in every London borough and across England, by video, phone or in person. Pricing starts from £249 for websites, £399 for simple tools, and £699 for custom web apps. Every project gets a fixed price and scope agreed before work starts.
+Dean Da Dev (Dean Burt) is based in Stratford, London, and works with businesses in every London borough and across England, by video, phone or in person. Pricing starts from £249 for websites, £399 for simple tools, and £699 for custom web apps. Every project gets a fixed price and scope agreed before work starts, and every website and app package includes 12 months of support and minor updates, starting when the project launches.
 
 ## Services
 
 - Website design and development — mobile-optimised, SEO-ready small business websites
 - Custom web app development — booking systems, dashboards, customer portals, internal tools
 - AI-powered tools and workflow automation
-- Optional hosting and care plans; initial support depends on the chosen package
+- 12 months of support and minor updates included with every website and app package (bug fixes, small content and layout changes, security updates, technical help). New pages, features, redesigns and integrations are quoted separately
+- Optional hosting and care plans are available separately, during or after the included support
 
 ## Key pages
 
 - [Homepage](https://www.dean-da-dev.co.uk/): overview, pricing, FAQs
-- [Pricing](https://www.dean-da-dev.co.uk/pricing): fixed starting prices for websites, apps, and tools, plus maintenance plans
+- [Pricing](https://www.dean-da-dev.co.uk/pricing): fixed starting prices for websites, apps, and tools, what the included 12 months of support covers, plus optional maintenance plans
 - [Services](https://www.dean-da-dev.co.uk/services): full service breakdown and FAQs
 - [Portfolio](https://www.dean-da-dev.co.uk/portfolio): live websites and apps built by Dean Da Dev
 - [About](https://www.dean-da-dev.co.uk/about): background and experience

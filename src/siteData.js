@@ -415,6 +415,7 @@ export const BLOG_POSTS = [
     faqs: [
       ['What is a realistic small business website budget in the UK?', 'It depends on scope, but a professional small business website usually costs more when it includes copy support, SEO setup, booking features, and launch support.'],
       ['Should I choose the cheapest website quote?', 'Not automatically. Compare what is included, how mobile design is handled, whether SEO basics are covered, and how easy the site will be to maintain.'],
+      ['Is support after launch included in the price?', 'It varies between developers, so always ask. At Dean Da Dev, every website and app includes 12 months of support and minor updates from launch, covering bug fixes, small content and layout changes, security updates and technical help. New pages and features are quoted separately.'],
       ['Can I add booking later?', 'Yes, but it is usually better to plan the customer journey early so the website structure supports booking from the start.'],
     ],
     toolLinks: ['/free-tools/website-cost-calculator', '/free-tools/freelance-quote-generator'],
@@ -809,11 +810,11 @@ export function resourceGuides() {
 }
 
 export const STATIC_PAGES = [
-  { path: '/', title: 'Freelance Web Developer UK | Websites & Apps | Dean Da Dev', description: 'UK freelance web developer for small businesses and founders. Websites from £249, web apps from £699. Work directly with Dean Burt from brief to launch.' },
+  { path: '/', title: 'Freelance Web Developer UK | Websites & Apps | Dean Da Dev', description: 'UK freelance web developer for small businesses and founders. Websites from £249, web apps from £699, 12 months support included. Work directly with Dean Burt.' },
   { path: '/about', title: 'About Dean Da Dev | UK Web, App and AI Developer', description: 'Meet Dean Da Dev, a UK full-stack developer building websites, apps, AI tools, and automation for growing businesses.' },
   { path: '/services', title: 'App, Web and AI Development Services UK', description: 'Professional apps, websites, AI tools, automation, dashboards, and business tool development services for UK businesses.' },
   { path: '/portfolio', title: 'Portfolio | Live Websites and Apps by Dean Da Dev', description: 'Explore live web, app, ecommerce, and AI projects built and launched by Dean Da Dev.' },
-  { path: '/pricing', title: 'Website & Web App Development Prices UK | Dean Da Dev', description: 'Website prices from £249 and custom web apps from £699. Compare UK website, app and support packages with a fixed scope agreed before the build.' },
+  { path: '/pricing', title: 'Web & App Development Prices UK | 12 Months Support | Dean Da Dev', description: 'Website prices from £249 and custom web apps from £699, with 12 months of support and minor updates included. Fixed scope agreed before the build.' },
   { path: '/contact', title: 'Contact dean-da-dev | Start Your Website Project', description: 'Contact dean-da-dev to discuss a premium, mobile-friendly website, booking system, free tool, app, or business automation project.' },
   { path: '/DiscoveryCall', title: 'Book a Discovery Call | Dean Da Dev', description: 'Book a discovery call with Dean Da Dev to discuss a website, app, AI tool, dashboard, or automation project.' },
   { path: '/resources', title: 'Resources | Website, SEO and Software Guides', description: 'Helpful guides that support the free tools and help businesses plan better digital projects.' },

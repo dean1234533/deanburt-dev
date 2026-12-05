@@ -268,11 +268,11 @@ function resolveRoute(path) {
   }
 
   const routes = {
-    '/': [HomePage, 'Affordable Web App Developer UK | Dean Da Dev', 'Custom web apps from £699 and professional websites from £249. Work directly with a UK developer for fixed-scope design, development and launch.'],
+    '/': [HomePage, 'Affordable Web App Developer UK | Dean Da Dev', 'Custom web apps from £699 and professional websites from £249, with 12 months of support included. Work directly with a UK developer from brief to launch.'],
     '/about': [AboutPage, 'About Dean Da Dev | UK Web, App and AI Developer', 'Meet Dean Da Dev, a UK full-stack developer building websites, apps, AI tools, and automation for growing businesses.'],
     '/services': [ServicesPage, 'App, Web and AI Development Services UK', 'Professional apps, websites, AI tools, automation, dashboards, and business tool development services for UK businesses.'],
     '/portfolio': [PortfolioPage, 'Portfolio | Live Websites and Apps by Dean Da Dev', 'Explore live web, app, ecommerce, and AI projects built and launched by Dean Da Dev.'],
-    '/pricing': [PricingPage, 'Affordable Web App Development Pricing UK | From £699', 'Custom web apps from £699 and websites from £249. Fixed, transparent starting prices, milestone payments and fast UK development for small businesses and founders.'],
+    '/pricing': [PricingPage, 'Web & App Development Pricing UK | 12 Months Support Included', 'Websites from £249 and custom web apps from £699, each with 12 months of support and minor updates included. Fixed scope, milestone payments and fast UK development.'],
     '/contact': [DiscoveryCallPage, 'Contact dean-da-dev | Start Your Website Project', 'Contact dean-da-dev to discuss a premium, mobile-friendly website, booking system, free tool, app, or business automation project.'],
     '/DiscoveryCall': [DiscoveryCallPage, 'Book a Discovery Call | Dean Da Dev', 'Book a discovery call with Dean Da Dev to discuss a website, app, AI tool, dashboard, or automation project.'],
     '/resources': [ResourcesPage, 'Resources | Website, SEO and Software Guides', 'Helpful guides that support the free tools and help businesses plan better digital projects.'],
@@ -1633,7 +1633,7 @@ const SERVICES_FAQS = [
   { q: 'What services does Dean Da Dev offer?', a: 'Website design and development, custom web apps, AI-powered tools, dashboards, and business process automation — all built and delivered by one developer, from planning through to launch.' },
   { q: 'Do you build both websites and apps?', a: 'Yes. Websites start from £249 for small businesses that need a professional online presence, and web apps start from £699 for booking systems, dashboards, customer portals, and other custom software.' },
   { q: 'Can you add AI features to an existing website or app?', a: "Yes. Common additions include AI chat assistants trained on a business's own content, automated report or content generation, and workflow automation that removes manual admin work." },
-  { q: 'Do you offer ongoing support after launch?', a: 'Yes. Optional monthly care plans cover hosting oversight, security updates, bug fixes, and small changes, so a project stays healthy after it goes live.' },
+  { q: 'Do you offer ongoing support after launch?', a: 'Yes. Every website and app includes 12 months of support and minor updates from launch. After that, optional monthly care plans cover hosting oversight, security updates, bug fixes, and small changes, so a project stays healthy.' },
 ];
 
 function ServicesPage({ navigate }) {
@@ -2035,7 +2035,7 @@ const WEBSITE_TIERS = [
     price: 'From £399',
     tagline: 'A ready-made setup with your branding, built to look credible fast.',
     perfectFor: ['Electricians', 'Builders', 'Local shops'],
-    features: ['Everything in Launch', 'Up to 5 pages', 'Logo & brand colours', 'Google Maps & reviews', '30 days support'],
+    features: ['Everything in Launch', 'Up to 5 pages', 'Logo & brand colours', 'Google Maps & reviews', '12 months support from launch'],
   },
   {
     name: 'Business Website',
@@ -2050,7 +2050,7 @@ const WEBSITE_TIERS = [
     price: 'From £1,200',
     tagline: 'A complete, conversion-focused site for growing, multi-location businesses.',
     perfectFor: ['Growing businesses', 'Multi-location brands', 'Booking-led businesses'],
-    features: ['Everything in Business', '8+ pages', 'Conversion-focused sections', 'Booking/intake forms', 'Security hardening', '60 days support'],
+    features: ['Everything in Business', '8+ pages', 'Conversion-focused sections', 'Booking/intake forms', 'Security hardening', '12 months support from launch'],
   },
 ];
 
@@ -2064,7 +2064,7 @@ const APP_TIERS = [
   {
     name: 'Starter Web App', price: 'From £699', delivery: '1–2 weeks', featured: true,
     tagline: 'For startups, small businesses, and first-time founders turning an idea into a real application.',
-    features: ['Responsive custom UI', 'User signup, login and Firebase authentication', 'Database and user dashboard', 'Basic admin dashboard', 'Forms and data management', 'One main app workflow', 'Basic email notifications', 'Deployment and domain setup', 'Mobile-friendly design and basic security', '30 days bug-fix support'],
+    features: ['Responsive custom UI', 'User signup, login and Firebase authentication', 'Database and user dashboard', 'Basic admin dashboard', 'Forms and data management', 'One main app workflow', 'Basic email notifications', 'Deployment and domain setup', 'Mobile-friendly design and basic security', '12 months support from launch'],
     cta: 'Build My App',
   },
   {
@@ -2105,7 +2105,7 @@ const PRICING_COMPARE_ROWS = [
   ['SEO setup', 'Basic', 'Basic', 'Titles & meta descriptions', 'Stronger local SEO'],
   ['Analytics', '—', '—', '✓', '✓'],
   ['Revisions', '—', '—', '1 round', '2 rounds'],
-  ['Support included', '14 days', '30 days', '30 days', '60 days'],
+  ['Support included', '12 months', '12 months', '12 months', '12 months'],
   ['Best for', 'Sole traders & startups', 'Local trades', 'Growing service businesses', 'Multi-location & booking-led'],
 ];
 
@@ -2113,10 +2113,43 @@ const PRICING_FAQS = [
   { q: 'How long does it take?', a: 'Most websites launch within 1–3 weeks. Focused app tools often take 3–7 days and many starter web apps take 1–2 weeks. Timings depend on the agreed scope and how quickly content and feedback arrive.' },
   { q: 'Do I own the website?', a: 'Yes. Once the final invoice is paid, the site, its code, and its content are entirely yours — no ongoing licence fee to keep it live.' },
   { q: 'Do I need to pay everything upfront?', a: 'Not necessarily. Projects over £500 can use milestone payments. The exact stages and amounts are agreed before work begins.' },
+  { q: 'What does the included 12 months of support cover?', a: 'Bug fixes, minor content, image and layout changes, contact and opening hours updates, security and dependency updates, and technical help. New pages, new features, redesigns and integrations are quoted separately.' },
+  { q: 'When does the 12-month support period start?', a: 'It starts when your finished website or app is officially launched and handed over, not when you order or pay, so a delayed build does not use up your support.' },
   { q: 'Can you redesign my current website?', a: 'Yes. Redesigns follow the same process as a new build — I review what you already have, keep what is working, and rebuild the rest around your existing content and branding.' },
   { q: 'Do you provide hosting?', a: 'Yes. Hosting guidance is included with every package, and fully managed hosting is available as part of a maintenance plan.' },
   { q: 'Can you help with SEO?', a: 'Yes. Every package includes basic on-page SEO (titles, meta descriptions, structure), and the Business and Elite tiers add deeper, keyword-focused SEO work.' },
 ];
+
+
+const SUPPORT_INCLUDED = {
+  website: ['Minor text and content changes', 'Image replacements', 'Contact information updates', 'Business opening hours updates', 'Minor layout adjustments', 'Bug fixes', 'Security and dependency updates where applicable', 'Technical assistance', 'General website maintenance'],
+  app: ['Bug fixes', 'Minor UI adjustments', 'Minor content changes', 'Technical maintenance', 'Security updates', 'Compatibility fixes', 'General technical support'],
+};
+
+const SUPPORT_QUOTED_SEPARATELY = ['New website pages', 'New application features', 'Major redesigns', 'New integrations', 'Significant functionality changes', 'Additional modules', 'Completely new development work'];
+
+function SupportBoundaries() {
+  return (
+    <>
+      <div className="support-grid">
+        <article className="support-card">
+          <h3>Website support includes</h3>
+          <ul className="price-checklist">{SUPPORT_INCLUDED.website.map((item) => <li key={item}>{item}</li>)}</ul>
+        </article>
+        <article className="support-card">
+          <h3>App support includes</h3>
+          <ul className="price-checklist">{SUPPORT_INCLUDED.app.map((item) => <li key={item}>{item}</li>)}</ul>
+        </article>
+        <article className="support-card support-card-limits">
+          <h3>Quoted separately</h3>
+          <p>Support and minor updates are not unlimited development. These are scoped and priced before any work begins:</p>
+          <ul className="support-limits">{SUPPORT_QUOTED_SEPARATELY.map((item) => <li key={item}>{item}</li>)}</ul>
+        </article>
+      </div>
+      <p className="scope-note">Your 12 months of support starts when the finished website or app is officially launched and handed over, not when you pay or when development begins. Pay in full and pay monthly customers receive exactly the same support. Hosting, domains and third-party services are separate unless your package says otherwise.</p>
+    </>
+  );
+}
 
 function PricingPage({ navigate }) {
   const openContactModal = useContactModal();
@@ -2135,6 +2168,11 @@ function PricingPage({ navigate }) {
       />
 
       <div className="availability-banner">Currently booking new projects · Fixed scope agreed before work begins</div>
+
+      <Section>
+        <SectionHeader eyebrow="Support Included" title="Every website and app comes with 12 months of support and minor updates." copy="Professional websites and applications, built, launched and looked after. Your 12 months of support starts when your finished project goes live and is handed over." />
+        <p className="support-tagline">Build it. Launch it. We’ll help you maintain it.</p>
+      </Section>
 
       <Section tone="dark">
         <SectionHeader eyebrow="Affordable Custom Software" title="Turn your idea into a real working app from £699." copy="A lean modern development process keeps costs realistic for sole traders, small businesses, side-hustlers and first-time founders—without compromising professional delivery." />
@@ -2158,6 +2196,7 @@ function PricingPage({ navigate }) {
               <strong className="pricing-card-price">{tier.price}</strong>
               <p className="delivery-line"><span>Typical delivery</span>{tier.delivery}</p>
               <ul className="price-checklist">{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+              <p className="support-included-line"><strong>12 months of support and minor updates included</strong> from launch</p>
               <button type="button" className="button button-primary" onClick={openContactModal}>Get My Scope &amp; Price</button>
             </div>
           ))}
@@ -2187,6 +2226,7 @@ function PricingPage({ navigate }) {
               <ul className="price-checklist">
                 {tier.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
+              <p className="support-included-line"><strong>12 months of support and minor updates included</strong> from launch</p>
               <button type="button" className="button button-primary" onClick={openContactModal}>Get My Scope &amp; Price</button>
             </div>
           ))}
@@ -2244,8 +2284,7 @@ function PricingPage({ navigate }) {
         <div className="milestone-card">
           <div><span>To begin</span><strong>£249</strong></div><div><span>Working preview</span><strong>£225</strong></div><div><span>At launch</span><strong>£225</strong></div>
         </div>
-        <p className="scope-note">Example for a £699 project. Actual milestone amounts may vary depending on the project and are agreed in advance.</p>
-      </Section>
+        <p className="scope-note">Example for a £699 project. Actual milestone amounts may vary depending on the project and are agreed in advance.</p>      </Section>
 
       <Section tone="dark">
         <SectionHeader eyebrow="Modern, Lean Development" title="Why does it cost less?" copy="Traditional software projects often involve several people, lengthy processes, and substantial overhead. I use a modern development stack and AI-assisted tools to move faster. You pay for the finished result — not unnecessary development hours." />
@@ -2260,6 +2299,11 @@ function PricingPage({ navigate }) {
       </Section>
 
       <Section>
+        <SectionHeader eyebrow="Included With Every Project" title="12 months of support and minor updates, included." copy="Whether you pay in full or monthly, your website or app comes with 12 months of support after launch. Here is exactly what that covers, and what is quoted separately." />
+        <SupportBoundaries />
+      </Section>
+
+      <Section>
         <SectionHeader eyebrow="Optional Ongoing Support" title="Keep Your Website or App Running" copy="Launching is only the beginning. Choose ongoing care if you want me to keep looking after your website or application — or manage it yourself. You retain ownership either way." />
         <div className="maintenance-grid">
           {MAINTENANCE_PLANS.map((plan) => (
@@ -2271,6 +2315,7 @@ function PricingPage({ navigate }) {
           ))}
         </div>
         <p className="scope-note">Unused change time does not roll over. Maintenance plans cover existing functionality and the work listed above. New pages, significant features, redesigns, and major changes are quoted separately. All plans are optional.</p>
+        <p className="scope-note">These optional plans are separate from the 12 months of support included with your project. They cover managed hosting and ongoing care, and are there for you during or after your included support period.</p>
       </Section>
 
       <Section tone="dark">
@@ -2814,6 +2859,10 @@ function TermsPage({ navigate }) {
           <h2>Ownership</h2>
           <p>Once a project is paid for in full, the resulting code, design, and any accounts created for it belong to the client. Until final payment is made, ownership remains with Dean Da Dev.</p>
 
+          <h2>Included support and minor updates</h2>
+          <p>Every website and app development package includes 12 months of support and minor updates, whether you pay in full or monthly. The 12 months start when the finished website or app is officially launched and handed over, not on the date you order or pay. Website support covers minor text and content changes, image replacements, contact information and opening hours updates, minor layout adjustments, bug fixes, security and dependency updates where applicable, technical assistance and general maintenance. App support covers bug fixes, minor UI adjustments, minor content changes, technical maintenance, security updates, compatibility fixes and general technical support.</p>
+          <p>Support and minor updates are not unlimited development. New website pages, new application features, major redesigns, new integrations, significant functionality changes, additional modules and completely new development work are additional development and are quoted separately before any work begins. When the 12 months end, included support stops. Your site or app keeps working, and you can choose an optional hosting or maintenance plan, or request quoted work, at any time. Hosting, domains and third-party services are separate unless your package says otherwise. Optional hosting and maintenance plans are separate from the included support.</p>
+
           <h2>Liability</h2>
           <p>Dean Da Dev takes reasonable care in every build but cannot guarantee specific business outcomes (such as traffic, enquiries, or sales) from a website, app, or tool, since those depend on many factors outside development quality alone.</p>
 
@@ -3011,9 +3060,9 @@ function pricingSchema() {
         serviceType: 'Web Application Development',
         provider: localBusinessSchema(locationAreas.map((area) => area.name)),
         areaServed: { '@type': 'Country', name: 'United Kingdom' },
-        description: 'Professional custom websites and web applications with fixed, transparent starting prices for UK small businesses, sole traders and founders.',
+        description: 'Professional custom websites and web applications with fixed, transparent starting prices for UK small businesses, sole traders and founders. Every package includes 12 months of support and minor updates from launch.',
         offers: offers.map(([name, price, description]) => ({
-          '@type': 'Offer', name, price, priceCurrency: 'GBP', url: `${SITE_URL}/pricing`, description,
+          '@type': 'Offer', name, price, priceCurrency: 'GBP', url: `${SITE_URL}/pricing`, description: `${description}. Includes 12 months of support and minor updates from launch.`,
           availability: 'https://schema.org/InStock',
         })),
       },

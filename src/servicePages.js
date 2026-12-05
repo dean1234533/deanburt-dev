@@ -1,6 +1,6 @@
 // Commercial landing pages. Prices and examples follow the existing portfolio
 // and pricing page; project scope is agreed before development begins.
-export const servicePages = [
+const servicePageData = [
   {
     path: '/services/web-design',
     label: 'Small Business Web Design',
@@ -36,11 +36,11 @@ export const servicePages = [
     sections: [
       ['Build around a real workflow', 'Customer portals, booking systems, dashboards and internal tools each solve a different problem. The first step is to define who will use the app, what they need to do and what information they can access. That becomes a clear feature list and a practical plan for the first release.'],
       ['Screens, data and integrations', 'Dean builds the user interface alongside the data and access rules that support it. Depending on scope, this can include login, a database, administration, file uploads, email notifications or payment integration. Each feature is chosen for your workflow, with test cases based on what users should be able to do.'],
-      ['Launch with a useful handover', 'The app is tested against the agreed requirements before deployment and domain setup. The handover explains the accounts, code and day-to-day operation. Starter app packages include 30 days of bug-fix support; ongoing changes and maintenance are discussed separately so future work has a clear scope.'],
+      ['Launch with a useful handover', 'The app is tested against the agreed requirements before deployment and domain setup. The handover explains the accounts, code and day-to-day operation. Every package includes 12 months of support and minor updates from launch; new features and major changes are quoted separately so future work has a clear scope.'],
     ],
     project: { name: 'Bookrightly', type: 'Product built by Dean', url: 'https://www.bookrightly.co.uk/', copy: 'A UK booking marketplace with public business profiles, online bookings, Stripe payments and dashboards. It demonstrates several workflows that can form part of a custom application, rather than a promise that every feature is included in a starter package.' },
     faqs: [
-      { q: 'What is included in a £699 starter web app?', a: 'The starter package covers one main workflow, a responsive interface, login and authentication, database, user dashboard, basic admin, forms, basic email notifications, deployment and 30 days of bug-fix support. The exact scope is agreed before the build.' },
+      { q: 'What is included in a £699 starter web app?', a: 'The starter package covers one main workflow, a responsive interface, login and authentication, database, user dashboard, basic admin, forms, basic email notifications, deployment and 12 months of support and minor updates from launch. The exact scope is agreed before the build.' },
       { q: 'Can a web app work on mobile?', a: 'Yes. Web apps can have responsive layouts for phones, tablets and desktops. If you need a progressive web app or a separate native mobile application, discuss those requirements during scoping.' },
       { q: 'Can you integrate Stripe or another API?', a: 'Yes. Payments and API integrations can be included in a Business Web App or a separately scoped project. Third-party account requirements and running costs are discussed before launch.' },
       { q: 'How long does web app development take?', a: 'Many scoped starter web apps take 1–2 weeks. Business web apps commonly take 1–3 weeks, while larger platforms need an individual schedule. Content, feedback and integration requirements affect the timeline.' },
@@ -136,3 +136,15 @@ export const servicePages = [
     ],
   },
 ];
+
+const SUPPORT_SCOPE_NOTE = ' Every package includes 12 months of support and minor updates from launch; new pages, features and major changes are quoted separately.';
+const SUPPORT_FAQ = {
+  q: 'Is support included after launch?',
+  a: 'Yes. Every website and app includes 12 months of support and minor updates, starting when the finished project is launched and handed over, whether you pay in full or by milestones. It covers bug fixes, small content, image and layout changes, security updates and technical help. New pages, new features, major redesigns and new integrations are quoted separately, and hosting and domains are separate unless your package says otherwise.',
+};
+
+export const servicePages = servicePageData.map((page) => ({
+  ...page,
+  scope: `${page.scope}${SUPPORT_SCOPE_NOTE}`,
+  faqs: [...page.faqs, SUPPORT_FAQ],
+}));

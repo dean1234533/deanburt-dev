@@ -66,7 +66,7 @@ const SMALL_BUSINESS_SETS = [
   ['makers and online shops', 'event and wedding suppliers', 'photographers and creatives'],
 ];
 
-const PRICE_LINE = 'Websites start from £249, simple tools from £399 and custom web apps from £699, each with the scope and price agreed before work starts.';
+const PRICE_LINE = 'Websites start from £249, simple tools from £399 and custom web apps from £699, each with the scope and price agreed before work starts. Every website and app includes 12 months of support and minor updates from launch.';
 
 function makePage(base) {
   return { changefreq: 'monthly', ...base };
@@ -168,6 +168,7 @@ function sharedFaqs(name) {
   return [
     { q: `Do you build websites for businesses in ${name}?`, a: `Yes. Dean Da Dev designs and builds websites, web apps and business tools for ${name} businesses. ${PRICE_LINE}` },
     { q: `How much does a website cost in ${name}?`, a: `A professional small-business website for a ${name} business starts from £249. Larger sites, booking systems and custom web apps are scoped and quoted as a fixed price before any work begins, so the cost does not change once work starts.` },
+    { q: `Is support included after my ${name} website launches?`, a: 'Yes. Every website and app includes 12 months of support and minor updates, starting when the finished project is launched and handed over. That covers bug fixes, small content, image and layout changes, security updates and technical help. New pages, features and redesigns are quoted separately, and hosting and domains are separate unless your package says otherwise.' },
     { q: 'Can we meet to discuss my project?', a: `Yes. Book a free discovery call to talk it through. Dean works with businesses in ${name}, and you can meet by video, phone or in person, whichever suits you.` },
     { q: `Will a new website help me show up in local Google searches for ${name}?`, a: `It gives you the foundations: clear service pages, local wording, page titles and descriptions, structured data and a Google Business Profile checklist. Nobody can guarantee a ranking, but a fast, well-structured site is what local rankings are built on.` },
     { q: 'How long does a website take to build?', a: 'Most small-business websites are delivered in days to a few weeks, depending on how quickly content and feedback come back. You get a clear timeline in the fixed quote.' },
@@ -470,7 +471,7 @@ export function geoLlmsText(siteUrl) {
   const lines = [
     '# Dean Da Dev — areas covered',
     '',
-    '> Dean Da Dev (Stratford, London E15) builds fixed-price websites (from £249), simple tools (from £399) and custom web apps (from £699) for small businesses. Every page below covers one place in London or England; the service and prices are the same everywhere.',
+    '> Dean Da Dev (Stratford, London E15) builds fixed-price websites (from £249), simple tools (from £399) and custom web apps (from £699) for small businesses, with 12 months of support and minor updates included from launch. Every page below covers one place in London or England; the service and prices are the same everywhere.',
     '',
     `## London (${londonHub.boroughs.length} boroughs)`,
   ];
