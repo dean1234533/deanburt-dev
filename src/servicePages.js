@@ -21,7 +21,7 @@ const servicePageData = [
       { q: 'Do you work with businesses outside London?', a: 'Yes. Dean is based in Stratford, London E15 and works remotely with businesses across the UK. Planning, feedback and handover can all happen remotely.' },
       { q: 'Will the website work on mobile phones?', a: 'Yes. Mobile-friendly design is included in every website package, with layouts and contact routes checked across screen sizes.' },
       { q: 'Can you add online booking or ecommerce?', a: 'Yes. Booking flows, ecommerce and integrations can be scoped as part of the project. They are quoted according to the functionality needed.' },
-      { q: 'Do I own the website after launch?', a: 'Yes. Once the project is paid for, the finished code, design and accounts set up for it belong to you. Optional hosting and care plans are explained separately.' },
+      { q: 'Do I own the website after launch?', a: 'Yes. Once the project is paid for, the finished code, design and accounts set up for it belong to you.' },
     ],
   },
   {
@@ -140,7 +140,7 @@ const servicePageData = [
 const SUPPORT_SCOPE_NOTE = ' Every package includes 12 months of support and minor updates from launch; new pages, features and major changes are quoted separately.';
 const SUPPORT_FAQ = {
   q: 'Is support included after launch?',
-  a: 'Yes. Every website and app includes 12 months of support and minor updates, starting when the finished project is launched and handed over, whether you pay in full or by milestones. It covers bug fixes, small content, image and layout changes, security updates and technical help. New pages, new features, major redesigns and new integrations are quoted separately, and hosting and domains are separate unless your package says otherwise.',
+  a: 'Yes. Every website and app includes 12 months of support and minor updates, starting when the finished project is launched and handed over, whether you pay in full or spread the cost over 12 monthly payments. It covers bug fixes, small content, image and layout changes, security updates and technical help. New pages, new features, major redesigns and new integrations are quoted separately, and hosting and domains are separate unless your package says otherwise.',
 };
 
 export const servicePages = servicePageData.map((page) => ({

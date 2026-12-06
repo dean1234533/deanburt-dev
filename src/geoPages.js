@@ -66,7 +66,7 @@ const SMALL_BUSINESS_SETS = [
   ['makers and online shops', 'event and wedding suppliers', 'photographers and creatives'],
 ];
 
-const PRICE_LINE = 'Websites start from £249, simple tools from £399 and custom web apps from £699, each with the scope and price agreed before work starts. Every website and app includes 12 months of support and minor updates from launch.';
+const PRICE_LINE = 'Websites start from £249, simple tools from £399 and custom web apps from £699, each with the scope and price agreed before work starts. Every website and app includes 12 months of support and minor updates from launch, and can be paid in full or spread over 12 months.';
 
 function makePage(base) {
   return { changefreq: 'monthly', ...base };
@@ -471,7 +471,7 @@ export function geoLlmsText(siteUrl) {
   const lines = [
     '# Dean Da Dev — areas covered',
     '',
-    '> Dean Da Dev (Stratford, London E15) builds fixed-price websites (from £249), simple tools (from £399) and custom web apps (from £699) for small businesses, with 12 months of support and minor updates included from launch. Every page below covers one place in London or England; the service and prices are the same everywhere.',
+    '> Dean Da Dev (Stratford, London E15) builds fixed-price websites (from £249), simple tools (from £399) and custom web apps (from £699) for small businesses, with 12 months of support and minor updates included from launch, payable in full or over 12 months. Every page below covers one place in London or England; the service and prices are the same everywhere.',
     '',
     `## London (${londonHub.boroughs.length} boroughs)`,
   ];

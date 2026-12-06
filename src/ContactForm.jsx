@@ -7,8 +7,8 @@ const CONTACT_FORM_ENDPOINT = 'https://us-central1-coding-leads-38d68.cloudfunct
 
 const EMPTY_FORM = { name: '', email: '', phone: '', message: '', honeypot: '' };
 
-export function ContactForm({ onSent, title = 'Get an honest scope estimate', copy = "Tell me what you want to build. I'll reply personally with the most sensible next step—usually within one working day." }) {
-  const [form, setForm] = useState(EMPTY_FORM);
+export function ContactForm({ onSent, initialMessage = '', title = 'Get an honest scope estimate', copy = "Tell me what you want to build. I'll reply personally with the most sensible next step—usually within one working day." }) {
+  const [form, setForm] = useState({ ...EMPTY_FORM, message: initialMessage });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState(null);
 

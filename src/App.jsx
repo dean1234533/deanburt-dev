@@ -3,6 +3,7 @@ import './App.css';
 import { ContactModalProvider } from './ContactModal';
 import { useContactModal } from './contactModalContext';
 import { ContactForm } from './ContactForm';
+import { PLAN_MONTHS, describeMonthlyPlan, parsePackagePrice } from './paymentPlans';
 
 import {
   SITE_URL,
@@ -272,7 +273,7 @@ function resolveRoute(path) {
     '/about': [AboutPage, 'About Dean Da Dev | UK Web, App and AI Developer', 'Meet Dean Da Dev, a UK full-stack developer building websites, apps, AI tools, and automation for growing businesses.'],
     '/services': [ServicesPage, 'App, Web and AI Development Services UK', 'Professional apps, websites, AI tools, automation, dashboards, and business tool development services for UK businesses.'],
     '/portfolio': [PortfolioPage, 'Portfolio | Live Websites and Apps by Dean Da Dev', 'Explore live web, app, ecommerce, and AI projects built and launched by Dean Da Dev.'],
-    '/pricing': [PricingPage, 'Web & App Development Pricing UK | 12 Months Support Included', 'Websites from £249 and custom web apps from £699, each with 12 months of support and minor updates included. Fixed scope, milestone payments and fast UK development.'],
+    '/pricing': [PricingPage, 'Web & App Development Pricing UK | 12 Months Support Included', 'Websites from £249 and custom web apps from £699. Pay in full or over 12 months, with 12 months of support and minor updates included.'],
     '/contact': [DiscoveryCallPage, 'Contact dean-da-dev | Start Your Website Project', 'Contact dean-da-dev to discuss a premium, mobile-friendly website, booking system, free tool, app, or business automation project.'],
     '/DiscoveryCall': [DiscoveryCallPage, 'Book a Discovery Call | Dean Da Dev', 'Book a discovery call with Dean Da Dev to discuss a website, app, AI tool, dashboard, or automation project.'],
     '/resources': [ResourcesPage, 'Resources | Website, SEO and Software Guides', 'Helpful guides that support the free tools and help businesses plan better digital projects.'],
@@ -1633,7 +1634,7 @@ const SERVICES_FAQS = [
   { q: 'What services does Dean Da Dev offer?', a: 'Website design and development, custom web apps, AI-powered tools, dashboards, and business process automation — all built and delivered by one developer, from planning through to launch.' },
   { q: 'Do you build both websites and apps?', a: 'Yes. Websites start from £249 for small businesses that need a professional online presence, and web apps start from £699 for booking systems, dashboards, customer portals, and other custom software.' },
   { q: 'Can you add AI features to an existing website or app?', a: "Yes. Common additions include AI chat assistants trained on a business's own content, automated report or content generation, and workflow automation that removes manual admin work." },
-  { q: 'Do you offer ongoing support after launch?', a: 'Yes. Every website and app includes 12 months of support and minor updates from launch. After that, optional monthly care plans cover hosting oversight, security updates, bug fixes, and small changes, so a project stays healthy.' },
+  { q: 'Do you offer ongoing support after launch?', a: 'Yes. Every website and app includes 12 months of support and minor updates from launch. It covers bug fixes, small content and layout changes, security updates and technical help.' },
 ];
 
 function ServicesPage({ navigate }) {
@@ -2081,12 +2082,6 @@ const APP_TIERS = [
   },
 ];
 
-const MAINTENANCE_PLANS = [
-  { name: 'Hosting Basics', price: '£10/month', features: ['Managed hosting', 'SSL certificate oversight', 'Basic uptime monitoring', 'Backup and configuration checks', 'Email support for hosting issues', 'No content changes included'] },
-  { name: 'Website Care', price: '£20/month', features: ['Everything in Hosting Basics', 'Dependency and security updates', 'Bug fixes for existing functionality', 'Monthly website health check', 'Standard email support', 'Content changes quoted separately'] },
-  { name: 'Website Care+', price: '£29/month', featured: true, features: ['Everything in Website Care', 'Up to 30 minutes of minor changes monthly', 'Text and image updates', 'Small design adjustments', 'Priority support', 'Basic performance checks'] },
-];
-
 const PRICING_TRUST_POINTS = [
   ['🇬🇧', 'UK based', 'Working UK hours, no time zone headaches, no offshore handoffs.'],
   ['⚙️', 'Custom coded', 'No page-builder bloat unless you specifically want one — clean, fast code by default.'],
@@ -2111,12 +2106,13 @@ const PRICING_COMPARE_ROWS = [
 
 const PRICING_FAQS = [
   { q: 'How long does it take?', a: 'Most websites launch within 1–3 weeks. Focused app tools often take 3–7 days and many starter web apps take 1–2 weeks. Timings depend on the agreed scope and how quickly content and feedback arrive.' },
-  { q: 'Do I own the website?', a: 'Yes. Once the final invoice is paid, the site, its code, and its content are entirely yours — no ongoing licence fee to keep it live.' },
-  { q: 'Do I need to pay everything upfront?', a: 'Not necessarily. Projects over £500 can use milestone payments. The exact stages and amounts are agreed before work begins.' },
+  { q: 'Do I own the website?', a: 'Yes. Once the full price has been paid, your agreed bespoke site, code and content are yours, with no ongoing licence fee to keep it live. If you pay monthly, ownership transfers after the final payment has cleared. Pre-existing developer code, reusable components, frameworks, libraries, third-party software and licensed assets stay under their own licences.' },
+  { q: 'Do I need to pay everything upfront?', a: 'Not necessarily. You can pay in full, spread the same price over 12 monthly payments, or, on projects over £500, use milestone payments. The exact plan is agreed in writing before work begins.' },
+  { q: 'How do monthly payments work?', a: 'Pay monthly splits the full package price into 12 equal payments, with no price difference compared with paying in full. Where the price does not divide evenly, the final payment is adjusted by a few pence so the total is always exactly the package price. It is a fixed 12-payment agreement, not a rolling subscription.' },
   { q: 'What does the included 12 months of support cover?', a: 'Bug fixes, minor content, image and layout changes, contact and opening hours updates, security and dependency updates, and technical help. New pages, new features, redesigns and integrations are quoted separately.' },
   { q: 'When does the 12-month support period start?', a: 'It starts when your finished website or app is officially launched and handed over, not when you order or pay, so a delayed build does not use up your support.' },
   { q: 'Can you redesign my current website?', a: 'Yes. Redesigns follow the same process as a new build — I review what you already have, keep what is working, and rebuild the rest around your existing content and branding.' },
-  { q: 'Do you provide hosting?', a: 'Yes. Hosting guidance is included with every package, and fully managed hosting is available as part of a maintenance plan.' },
+  { q: 'Do you provide hosting?', a: 'Yes. Hosting guidance is included with every package. Hosting and domain costs are paid directly to the provider unless your package says otherwise.' },
   { q: 'Can you help with SEO?', a: 'Yes. Every package includes basic on-page SEO (titles, meta descriptions, structure), and the Business and Elite tiers add deeper, keyword-focused SEO work.' },
 ];
 
@@ -2127,6 +2123,59 @@ const SUPPORT_INCLUDED = {
 };
 
 const SUPPORT_QUOTED_SEPARATELY = ['New website pages', 'New application features', 'Major redesigns', 'New integrations', 'Significant functionality changes', 'Additional modules', 'Completely new development work'];
+
+const BOTH_OPTIONS_INCLUDE = {
+  website: ['Custom website development', '12 months of support', '12 months of minor updates', 'Bug fixes and technical assistance', 'Source-code ownership once fully paid'],
+  app: ['Custom app development', '12 months of support', '12 months of minor updates', 'Bug fixes and technical assistance', 'Source-code ownership once fully paid'],
+};
+
+function PaymentOptions({ tier, kind }) {
+  const openContactModal = useContactModal();
+  const [mode, setMode] = useState('full');
+  const price = parsePackagePrice(tier.price);
+  const plan = price ? describeMonthlyPlan(price) : null;
+  const groupName = `pay-${tier.name.replace(/\W+/g, '-').toLowerCase()}`;
+  const label = kind === 'app' ? 'app' : 'website';
+
+  if (!plan) return null;
+
+  function enquire() {
+    const choice = mode === 'monthly'
+      ? `Pay monthly (${PLAN_MONTHS} payments, from ${plan.monthly}/month)`
+      : `Pay in full (${tier.price})`;
+    openContactModal(`Hi Dean, I'm interested in the ${tier.name} package and would like to ${mode === 'monthly' ? 'spread the cost over 12 months' : 'pay in full'}.\n\nPayment option: ${choice}\n\nAbout my project: `);
+  }
+
+  return (
+    <div className="pay-options">
+      <p className="pay-options-label">Choose how you’d like to pay:</p>
+      <div className="pay-options-grid" role="radiogroup" aria-label={`Payment option for ${tier.name}`}>
+        <label className={`pay-option${mode === 'full' ? ' selected' : ''}`}>
+          <input type="radio" name={groupName} value="full" checked={mode === 'full'} onChange={() => setMode('full')} />
+          <span className="pay-option-title">Pay in full</span>
+          <strong>{tier.price}</strong>
+          <span className="pay-option-note">One-off payment</span>
+        </label>
+        <label className={`pay-option${mode === 'monthly' ? ' selected' : ''}`}>
+          <input type="radio" name={groupName} value="monthly" checked={mode === 'monthly'} onChange={() => setMode('monthly')} />
+          <span className="pay-option-title">Pay monthly</span>
+          <strong>From {plan.monthly}<small>/month</small></strong>
+          <span className="pay-option-note">{PLAN_MONTHS}-month payment agreement</span>
+        </label>
+      </div>
+      {mode === 'monthly' && (
+        <p className="pay-option-detail">{plan.detail}. Total {plan.total}, the same as paying in full. The final price is confirmed with your scope, and the 12 payments are agreed in writing before work starts.</p>
+      )}
+      <p className="pay-includes-label">Included with both options:</p>
+      <ul className="price-checklist pay-includes">
+        {BOTH_OPTIONS_INCLUDE[kind].map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      <button type="button" className="button button-primary" onClick={enquire}>
+        {mode === 'monthly' ? `Enquire about monthly ${label}` : 'Get My Scope & Price'}
+      </button>
+    </div>
+  );
+}
 
 function SupportBoundaries() {
   return (
@@ -2170,8 +2219,9 @@ function PricingPage({ navigate }) {
       <div className="availability-banner">Currently booking new projects · Fixed scope agreed before work begins</div>
 
       <Section>
-        <SectionHeader eyebrow="Support Included" title="Every website and app comes with 12 months of support and minor updates." copy="Professional websites and applications, built, launched and looked after. Your 12 months of support starts when your finished project goes live and is handed over." />
+        <SectionHeader eyebrow="Monthly Payments" title="Your Website or App. Now Available with Monthly Payments." copy="Professional websites and applications without the large upfront cost. Choose to pay in full or spread your development costs over 12 months. Every project includes 12 months of support and minor updates." />
         <p className="support-tagline">Build it. Launch it. We’ll help you maintain it.</p>
+        <p className="scope-note">The same development quality, the same deliverables and the same ownership rights, whichever way you choose to pay. There is no price difference between the two options.</p>
       </Section>
 
       <Section tone="dark">
@@ -2196,8 +2246,7 @@ function PricingPage({ navigate }) {
               <strong className="pricing-card-price">{tier.price}</strong>
               <p className="delivery-line"><span>Typical delivery</span>{tier.delivery}</p>
               <ul className="price-checklist">{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-              <p className="support-included-line"><strong>12 months of support and minor updates included</strong> from launch</p>
-              <button type="button" className="button button-primary" onClick={openContactModal}>Get My Scope &amp; Price</button>
+              <PaymentOptions tier={tier} kind="app" />
             </div>
           ))}
         </div>
@@ -2226,8 +2275,7 @@ function PricingPage({ navigate }) {
               <ul className="price-checklist">
                 {tier.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-              <p className="support-included-line"><strong>12 months of support and minor updates included</strong> from launch</p>
-              <button type="button" className="button button-primary" onClick={openContactModal}>Get My Scope &amp; Price</button>
+              <PaymentOptions tier={tier} kind="website" />
             </div>
           ))}
         </div>
@@ -2284,7 +2332,8 @@ function PricingPage({ navigate }) {
         <div className="milestone-card">
           <div><span>To begin</span><strong>£249</strong></div><div><span>Working preview</span><strong>£225</strong></div><div><span>At launch</span><strong>£225</strong></div>
         </div>
-        <p className="scope-note">Example for a £699 project. Actual milestone amounts may vary depending on the project and are agreed in advance.</p>      </Section>
+        <p className="scope-note">Example for a £699 project. Actual milestone amounts may vary depending on the project and are agreed in advance.</p>
+        <p className="scope-note">Prefer smaller payments? Choose “Pay monthly” on any package above to spread the full price over 12 months instead. Milestone payments and the 12-month plan are alternatives, not a combination.</p>      </Section>
 
       <Section tone="dark">
         <SectionHeader eyebrow="Modern, Lean Development" title="Why does it cost less?" copy="Traditional software projects often involve several people, lengthy processes, and substantial overhead. I use a modern development stack and AI-assisted tools to move faster. You pay for the finished result — not unnecessary development hours." />
@@ -2301,21 +2350,6 @@ function PricingPage({ navigate }) {
       <Section>
         <SectionHeader eyebrow="Included With Every Project" title="12 months of support and minor updates, included." copy="Whether you pay in full or monthly, your website or app comes with 12 months of support after launch. Here is exactly what that covers, and what is quoted separately." />
         <SupportBoundaries />
-      </Section>
-
-      <Section>
-        <SectionHeader eyebrow="Optional Ongoing Support" title="Keep Your Website or App Running" copy="Launching is only the beginning. Choose ongoing care if you want me to keep looking after your website or application — or manage it yourself. You retain ownership either way." />
-        <div className="maintenance-grid">
-          {MAINTENANCE_PLANS.map((plan) => (
-            <div className={`maintenance-card light${plan.featured ? ' featured' : ''}`} key={plan.name}>
-              {plan.featured && <span className="pricing-card-badge">Most popular</span>}
-              <h3>{plan.name}</h3><strong>{plan.price}</strong>
-              <ul className="price-checklist">{plan.features.map((f) => <li key={f}>{f}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-        <p className="scope-note">Unused change time does not roll over. Maintenance plans cover existing functionality and the work listed above. New pages, significant features, redesigns, and major changes are quoted separately. All plans are optional.</p>
-        <p className="scope-note">These optional plans are separate from the 12 months of support included with your project. They cover managed hosting and ongoing care, and are there for you during or after your included support period.</p>
       </Section>
 
       <Section tone="dark">
@@ -2856,12 +2890,22 @@ function TermsPage({ navigate }) {
           <h2>Payment</h2>
           <p>Payment terms (typically a deposit before work begins and a final payment before launch or handover) are confirmed for each project individually before work starts. Specific schedules are set out in the project quote or agreement, not on this page.</p>
 
+          <h2>Paying monthly (12-month payment agreement)</h2>
+          <p>Eligible website and app packages can be paid for in full or spread over 12 monthly payments. Both options buy exactly the same package at the same total price, and the monthly amount is the agreed total divided by 12. Where the total does not divide evenly, the final payment is adjusted by a few pence so the 12 payments add up to exactly the agreed price. This is a fixed 12-payment agreement for a defined total, not a rolling subscription, and it is confirmed in writing, with the total price, each payment amount and the payment dates, before any work starts.</p>
+
+          <h2>Missed or failed payments</h2>
+          <p>If a monthly payment fails or is missed, you will be contacted and given a reasonable chance to put it right. If a payment is still outstanding 14 days after that reminder, work, support and updates may be paused until the account is up to date. A missed payment does not change the total price, and nothing is counted as paid until the payment has actually been received.</p>
+
+          <h2>Delays and cancellation</h2>
+          <p>If a project is delayed by Dean Da Dev, the start of your payment schedule moves back to match. If it is delayed by late content, feedback or approvals, the schedule continues as agreed. You may cancel a project at any time. If work has already started, you will pay for the work completed up to the date of cancellation (agreed in writing), less any payments already made, and any payments you have made beyond that amount will be refunded. If you are a consumer, your statutory rights, including any right to cancel, are not affected by these terms.</p>
+
           <h2>Ownership</h2>
           <p>Once a project is paid for in full, the resulting code, design, and any accounts created for it belong to the client. Until final payment is made, ownership remains with Dean Da Dev.</p>
+          <p>For monthly customers, ownership transfers after the final payment has cleared. Ownership covers your agreed bespoke work. It does not cover pre-existing developer code, reusable components, frameworks and libraries, third-party software or licensed assets, which remain under their own licences. Hosting, domains and third-party services are separate from the project price unless your package says otherwise.</p>
 
           <h2>Included support and minor updates</h2>
           <p>Every website and app development package includes 12 months of support and minor updates, whether you pay in full or monthly. The 12 months start when the finished website or app is officially launched and handed over, not on the date you order or pay. Website support covers minor text and content changes, image replacements, contact information and opening hours updates, minor layout adjustments, bug fixes, security and dependency updates where applicable, technical assistance and general maintenance. App support covers bug fixes, minor UI adjustments, minor content changes, technical maintenance, security updates, compatibility fixes and general technical support.</p>
-          <p>Support and minor updates are not unlimited development. New website pages, new application features, major redesigns, new integrations, significant functionality changes, additional modules and completely new development work are additional development and are quoted separately before any work begins. When the 12 months end, included support stops. Your site or app keeps working, and you can choose an optional hosting or maintenance plan, or request quoted work, at any time. Hosting, domains and third-party services are separate unless your package says otherwise. Optional hosting and maintenance plans are separate from the included support.</p>
+          <p>Support and minor updates are not unlimited development. New website pages, new application features, major redesigns, new integrations, significant functionality changes, additional modules and completely new development work are additional development and are quoted separately before any work begins. When the 12 months end, included support stops. Your site or app keeps working, and you can ask for further support or additional development as quoted work at any time.</p>
 
           <h2>Liability</h2>
           <p>Dean Da Dev takes reasonable care in every build but cannot guarantee specific business outcomes (such as traffic, enquiries, or sales) from a website, app, or tool, since those depend on many factors outside development quality alone.</p>
@@ -3062,7 +3106,7 @@ function pricingSchema() {
         areaServed: { '@type': 'Country', name: 'United Kingdom' },
         description: 'Professional custom websites and web applications with fixed, transparent starting prices for UK small businesses, sole traders and founders. Every package includes 12 months of support and minor updates from launch.',
         offers: offers.map(([name, price, description]) => ({
-          '@type': 'Offer', name, price, priceCurrency: 'GBP', url: `${SITE_URL}/pricing`, description: `${description}. Includes 12 months of support and minor updates from launch.`,
+          '@type': 'Offer', name, price, priceCurrency: 'GBP', url: `${SITE_URL}/pricing`, description: `${description}. Pay in full or over 12 monthly payments. Includes 12 months of support and minor updates from launch.`,
           availability: 'https://schema.org/InStock',
         })),
       },
