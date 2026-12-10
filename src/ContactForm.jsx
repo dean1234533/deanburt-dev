@@ -3,7 +3,7 @@ import { useState } from 'react';
 // Public endpoint on the CRM's Firebase project (functions/portfolioContact.js)
 // — a plain fetch POST rather than the Firebase SDK, since this site has no
 // Firebase config of its own and doesn't need one just for this.
-const CONTACT_FORM_ENDPOINT = 'https://us-central1-coding-leads-38d68.cloudfunctions.net/submitPortfolioContact';
+export const CONTACT_FORM_ENDPOINT = 'https://us-central1-coding-leads-38d68.cloudfunctions.net/submitPortfolioContact';
 
 const EMPTY_FORM = { name: '', email: '', phone: '', message: '', honeypot: '' };
 

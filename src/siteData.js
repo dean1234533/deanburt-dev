@@ -3,7 +3,6 @@ export { servicePages };
 
 export const SITE_URL = 'https://www.dean-da-dev.co.uk';
 export const BOOKING_URL = '/DiscoveryCall';
-export const BOOKING_EMBED_URL = 'https://coding-leads.vercel.app/book';
 export const GBP_URL = 'https://www.google.com/maps/search/?api=1&query=Dean+Da+Dev+Stratford+London';
 export const BUSINESS_LOCATION = 'Stratford, London E15';
 export const BUSINESS_HOURS = 'Mon–Fri, 9am–5pm (UK)';

@@ -3,12 +3,12 @@ import './App.css';
 import { ContactModalProvider } from './ContactModal';
 import { useContactModal } from './contactModalContext';
 import { ContactForm } from './ContactForm';
+import { CallRequestForm } from './CallRequestForm';
 import { PLAN_MONTHS, describeMonthlyPlan, parsePackagePrice } from './paymentPlans';
 
 import {
   SITE_URL,
   BOOKING_URL,
-  BOOKING_EMBED_URL,
   GBP_URL,
   BUSINESS_LOCATION,
   BUSINESS_HOURS,
@@ -133,7 +133,7 @@ function CookieNotice({ navigate }) {
   return (
     <div className="cookie-notice" role="dialog" aria-label="Cookie notice">
       <p>
-        This site does not use tracking or advertising cookies. Embedded content (Google Maps, the booking widget) may set its own cookies —
+        This site does not use tracking or advertising cookies. Embedded content (Google Maps) may set its own cookies —
         see the <a href="/privacy-policy" onClick={(event) => handleLink(event, '/privacy-policy', navigate)}>Privacy Policy</a> for details.
       </p>
       <button type="button" className="button button-secondary cookie-notice-dismiss" onClick={dismiss}>Got it</button>
@@ -2379,25 +2379,17 @@ function DiscoveryCallPage({ navigate }) {
     <>
       <Hero
         eyebrow="Discovery Call"
-        title="Book a call with Dean Da Dev."
+        title="Request a call with Dean Da Dev."
         copy="Tell me what you want to build, where you are now, and what outcome matters. I will help you shape the next sensible step."
-        primary={['Open booking form', '#booking']}
+        primary={['Request a call', '#booking']}
         secondary={['View pricing', '/pricing']}
         navigate={navigate}
       />
       <Section className="booking-section">
         <div id="booking" />
-        <SectionHeader eyebrow="Booking" title="Choose a time that works." copy="The booking flow is shown here on the Dean Da Dev domain. If it does not load, use the fallback button below." />
-        <div className="booking-frame-wrap">
-          <iframe
-            title="Dean Da Dev discovery call booking"
-            src={BOOKING_EMBED_URL}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        </div>
-        <div className="center-gap">
-          <a className="button button-secondary" href={BOOKING_EMBED_URL} target="_blank" rel="noreferrer">Open booking in a new tab</a>
+        <SectionHeader eyebrow="Request a call" title="Pick the days that suit you." copy="Click your preferred day, tell me what it is about and which times you are free, add any other days that could work, and leave your name and number. I will ring or message you to confirm a time." />
+        <div className="call-form-wrap">
+          <CallRequestForm />
         </div>
       </Section>
       <Section>
@@ -2851,7 +2843,7 @@ function PrivacyPolicyPage({ navigate }) {
           <p>The free tools on this site (calculators, generators, converters, and formatters) run entirely in your browser. Files, text, and numbers you enter into a tool are processed locally and are never uploaded to a server.</p>
 
           <h2>Cookies and analytics</h2>
-          <p>This site does not currently run third-party analytics or advertising cookies. Two embedded third-party services are used where relevant: a booking widget for scheduling discovery calls, and a Google Maps embed for location. Each is provided by its own operator and may set its own cookies under its own privacy policy, independent of this site.</p>
+          <p>This site does not currently run third-party analytics or advertising cookies. One embedded third-party service is used where relevant: a Google Maps embed for location. It is provided by Google and may set its own cookies under its own privacy policy, independent of this site.</p>
 
           <h2>How long information is kept</h2>
           <p>Enquiry details are kept only as long as needed to respond to your enquiry and, where a project goes ahead, to deliver it. You can request that your information be deleted at any time by emailing dean@dean-da-dev.co.uk.</p>
