@@ -10,6 +10,7 @@ const MAX_DAYS_AHEAD = 90;
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
 const ANY_TIME = 'Any time';
+const OWNER_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/deanburt1308@gmail.com';
 const CALL_REQUEST_EMAIL = 'call-request@dean-da-dev.co.uk';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -145,20 +146,31 @@ export function CallRequestForm() {
 
     setStatus('sending');
     try {
-      const res = await fetch(CONTACT_FORM_ENDPOINT, {
+      const message = buildMessage();
+      // Email Dean directly and also save the request as a CRM lead. Either one succeeding counts.
+      const emailSend = fetch(OWNER_EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Call request from ${name.trim()} - ${formatShort(preferred)}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honeypot,
+          Name: name.trim(),
+          Phone: phone.trim(),
+          'Preferred day': formatLong(preferred),
+          'Free that day': times.map(formatTime).join(', '),
+          'Other days that could work': others.length ? others.map(formatLong).join('; ') : 'none given',
+          Reason: reason.trim(),
+        }),
+      }).then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok || String(d.success) === 'false') throw new Error('email failed'); });
+      const crmSend = fetch(CONTACT_FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          // The enquiry endpoint requires an email, but call requests only collect a phone number.
-          email: CALL_REQUEST_EMAIL,
-          phone: phone.trim(),
-          honeypot,
-          message: buildMessage(),
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || 'Something went wrong. Please try again.');
+        body: JSON.stringify({ name: name.trim(), email: CALL_REQUEST_EMAIL, phone: phone.trim(), honeypot, message }),
+      }).then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok || !d.success) throw new Error('crm failed'); });
+      const results = await Promise.allSettled([emailSend, crmSend]);
+      if (results.every((r) => r.status === 'rejected')) throw new Error('Something went wrong sending your request. Please try again, or call or message me directly.');
       setStatus('sent');
     } catch (err) {
       setStatus('error');
