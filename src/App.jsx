@@ -515,7 +515,6 @@ function Footer({ navigate }) {
         </div>
       </div>
       <FooterBadgeCarousel />
-      <p className="footer-meta footer-sister">Also by Dean: <a href="https://dbworkouts.co.uk" target="_blank" rel="noopener">DB&rsquo;s Workouts</a>, personal training in East London.</p>
       <p className="footer-meta">© {new Date().getFullYear()} Dean Da Dev. UK app development, web development, AI tools, dashboards, and automation.</p>
     </footer>
   );
@@ -1610,6 +1609,7 @@ function AboutPage({ navigate }) {
             <h2>Building production-grade apps and websites for UK businesses.</h2>
             <p>Dean Burt is a UK-based full-stack developer who designs, builds, and ships mobile apps, websites, AI tools, and dashboards for local businesses and early-stage founders. Every project is handled end to end — from initial scope and UX through development, App Store submission, and deployment.</p>
             <p>With 9 live production apps and a track record of shipping properly scoped projects in weeks, Dean Da Dev offers professional development without traditional agency overhead. No account managers or handoffs — just a direct line to the developer building your product.</p>
+            <p>Outside of web development, Dean also runs <a href="https://dbworkouts.co.uk" target="_blank" rel="noopener">DB&rsquo;s Workouts</a>, a personal training business in East London.</p>
             <div className="about-stats">
               {[['9', 'Live apps shipped'], ['4–8 wk', 'Average time to launch'], ['100%', 'Handled end to end'], ['UK', 'Based and built here']].map(([n, l]) => (
                 <div key={l} className="about-stat">
