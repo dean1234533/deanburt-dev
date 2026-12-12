@@ -633,7 +633,7 @@ function Hero({ eyebrow, title, copy, primary, secondary, navigate, primaryActio
       <div className="hero-bg" />
       <div className="hero-content">
         <div className="founder-chip">
-          <img src="/images/dean-face.webp" alt="Dean Burt, founder of Dean Da Dev" />
+          <img src="/images/dean.webp" alt="Dean Burt, founder of Dean Da Dev" />
           <span>Built by Dean Burt</span>
         </div>
         <p className="eyebrow">{eyebrow}</p>
@@ -1603,7 +1603,7 @@ function AboutPage({ navigate }) {
       <Section>
         <div className="about-layout">
           <div className="about-photo">
-            <img src="/images/dean-portrait.webp" alt="Dean Burt, founder of Dean Da Dev, UK full-stack developer" />
+            <img src="/images/dean-portrait-hd.webp" alt="Dean Burt, founder of Dean Da Dev, UK full-stack developer" />
           </div>
           <div className="about-bio">
             <p className="eyebrow">Dean Burt · Founder</p>
@@ -2614,7 +2614,7 @@ function BlogPostPage({ route, navigate }) {
               <FAQList faqs={post.faqs.map(([q, a]) => ({ q, a }))} />
             </section>
             <section className="author-box">
-              <img src="/images/dean-face.webp" alt="Dean from dean-da-dev" loading="lazy" />
+              <img src="/images/dean.webp" alt="Dean from dean-da-dev" loading="lazy" />
               <div>
                 <h2>{post.author}</h2>
                 <p>{post.authorBio}</p>
