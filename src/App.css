@@ -241,7 +241,7 @@ summary:focus-visible {
   border: 3px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 20%;
   box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 18px 42px rgba(0, 0, 0, 0.3);
 }
 
@@ -1988,7 +1988,7 @@ pre {
   height: 76px;
   border-radius: 999px;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 20%;
 }
 
 .author-box p {
@@ -2357,7 +2357,7 @@ pre {
   width: 100%;
   border-radius: 16px;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 8%;
   aspect-ratio: 3 / 4;
   border: 1px solid var(--line);
 }
