@@ -515,6 +515,7 @@ function Footer({ navigate }) {
         </div>
       </div>
       <FooterBadgeCarousel />
+      <p className="footer-meta footer-sister">Also by Dean: <a href="https://dbworkouts.co.uk" target="_blank" rel="noopener">DB&rsquo;s Workouts</a>, personal training in East London.</p>
       <p className="footer-meta">© {new Date().getFullYear()} Dean Da Dev. UK app development, web development, AI tools, dashboards, and automation.</p>
     </footer>
   );

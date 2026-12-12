@@ -3980,3 +3980,8 @@ button.call-chip { cursor: pointer; }
 .call-submit { width: 100%; }
 .call-day:focus-visible, .call-time:focus-visible, .call-nav:focus-visible, .call-modes button:focus-visible, .call-chip:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
 @media (max-width: 560px) { .call-fields { grid-template-columns: 1fr; } .call-day { min-height: 38px; } }
+
+.footer-sister a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer-sister a:hover { opacity: .8; }
+.footer-sister + .footer-meta { margin-top: 0; border-top: 0; padding-top: 8px; }
+.footer-sister { padding-bottom: 0; }
