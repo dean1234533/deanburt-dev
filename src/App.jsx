@@ -39,6 +39,7 @@ const navItems = [
   ['Services', '/services'],
   ['Portfolio', '/portfolio'],
   ['Pricing', '/pricing'],
+  ['About', '/about'],
   ['Free Tools', '/free-tools'],
 ];
 
