@@ -1603,7 +1603,7 @@ function AboutPage({ navigate }) {
       <Section>
         <div className="about-layout">
           <div className="about-photo">
-            <img src="/images/dean-portrait-hd.webp" alt="Dean Burt, founder of Dean Da Dev, UK full-stack developer" />
+            <img src="/images/dean-about.webp" alt="Dean Burt, founder of Dean Da Dev, UK full-stack developer" />
           </div>
           <div className="about-bio">
             <p className="eyebrow">Dean Burt · Founder</p>
